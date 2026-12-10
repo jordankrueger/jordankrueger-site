@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDaemon } from '../lib/daemon.mjs';
+
+const d = await getDaemon(Astro.site);
+---
+
+<BaseLayout
+  title="Now — Jordan Krueger"
+  description="What Jordan Krueger is focused on right now."
+>
+  <section class="section bg-white">
+    <div class="container legal-prose" style="max-width: 720px;">
+      <h1>Now</h1>
+      <p>What I’m focused on these days. The longer version, with my goals and projects, is on my <a href="/daemon">daemon page</a>.</p>
+      <ul>
+        {d.now.map((item) => <li>{item}</li>)}
+      </ul>
+      <p>Updated {d.asOf}.</p>
+    </div>
+  </section>
+</BaseLayout>
