@@ -14,7 +14,9 @@ import NewsletterSignup from '../components/NewsletterSignup.astro';
       <h2>Newsletters</h2>
       <p>Mission Control is my newsletter. New posts from this site go out through it.</p>
     </div>
-    <NewsletterSignup />
+    <div class="follow-signup">
+      <NewsletterSignup />
+    </div>
     <div class="container legal-prose" style="max-width: 720px;">
       <p>I also write <a href="https://progressivesforai.com/">Progressives for AI</a>, a weekly newsletter for progressives who want to engage with AI.</p>
       <h2>Feeds</h2>
@@ -24,3 +26,9 @@ import NewsletterSignup from '../components/NewsletterSignup.astro';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .follow-signup {
+    margin-block: var(--spacing-xl);
+  }
+</style>

@@ -4,3 +4,9 @@
 /contact/  /#contact   301
 /sitemap   /sitemap-index.xml   301
 /sitemap/  /sitemap-index.xml   301
+/feed        /follow   301
+/feed/       /follow   301
+/feeds       /follow   301
+/feeds/      /follow   301
+/subscribe   /follow   301
+/subscribe/  /follow   301
