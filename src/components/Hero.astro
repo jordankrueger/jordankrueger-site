@@ -1,19 +1,17 @@
 ---
-import SocialIcons from './SocialIcons.astro';
 ---
 
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-text">
-      <p class="hero-intro fade-up">Hiya, I'm Jordan Krueger.</p>
-      <h1 class="hero-greeting fade-up delay-1">Hopeful about AI. Serious about a <span class="hl">brighter future.</span></h1>
+      <p class="hero-intro fade-up">Hopeful about AI. Serious about a brighter future.</p>
+      <h1 class="hero-greeting fade-up delay-1">Helping progressives put AI to work, and <span class="hl">shape what comes next.</span></h1>
+      <p class="hero-sub fade-up delay-2">I'm Jordan Krueger. I help movement organizations use technology well, and I make the case for an AI future that benefits everyone.</p>
       <div class="hero-actions fade-up delay-3">
-        <a href="/about" class="btn btn-primary">Learn more</a>
-        <a href="https://calendly.com/campaignhelp/30min" class="btn btn-outline" target="_blank" rel="noopener">Hire me</a>
+        <a href="#work" class="btn btn-primary">Work with me</a>
+        <a href="#subscribe" class="hero-link">or get my newsletter →</a>
       </div>
-      <div class="fade-up delay-4">
-        <SocialIcons />
-      </div>
+      <p class="hero-proof fade-up delay-4">7+ years at CREDO · Clients include Color Of Change and MomsRising</p>
     </div>
     <div class="hero-image fade-up delay-2">
       <div class="hero-photo">
@@ -60,10 +58,27 @@ import SocialIcons from './SocialIcons.astro';
     margin-bottom: var(--spacing-xs);
   }
 
+  .hero-sub {
+    font-size: 1.2rem;
+    line-height: 1.55;
+    max-width: 34rem;
+    margin-bottom: var(--spacing-md);
+  }
+
   .hero-actions {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: var(--spacing-sm);
     margin-bottom: var(--spacing-md);
+  }
+
+  .hero-link { font-weight: 600; }
+
+  .hero-proof {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    margin: 0;
   }
 
   .hero-photo { position: relative; isolation: isolate; width: 100%; max-width: 440px; aspect-ratio: 1; margin-left: auto; }
@@ -95,14 +110,6 @@ import SocialIcons from './SocialIcons.astro';
       justify-content: center;
     }
 
-    .hero-image {
-      order: -1;
-    }
-
     .hero-photo { max-width: 16rem; margin: 0 auto var(--spacing-md); }
-
-    .hero :global(.social-icons) {
-      justify-content: center;
-    }
   }
 </style>
