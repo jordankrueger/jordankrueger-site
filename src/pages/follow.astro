@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+---
+
+<BaseLayout
+  title="Follow — Jordan Krueger"
+  description="Newsletters and feeds for keeping up with Jordan Krueger."
+>
+  <section class="section bg-white">
+    <div class="container legal-prose" style="max-width: 720px;">
+      <h1>Follow</h1>
+      <p>Ways to keep up with what I write and build. None of them need a social media account.</p>
+      <h2>Newsletters</h2>
+      <p>Mission Control is my newsletter. New posts from this site go out through it.</p>
+    </div>
+    <NewsletterSignup />
+    <div class="container legal-prose" style="max-width: 720px;">
+      <p>I also write <a href="https://progressivesforai.com/">Progressives for AI</a>, a weekly newsletter for progressives who want to engage with AI.</p>
+      <h2>Feeds</h2>
+      <p>Prefer a feed reader? Use <a href="/rss.xml">RSS</a> or <a href="/feed.json">JSON Feed</a>.</p>
+      <h2>Email</h2>
+      <p>Or write to me at <a href="mailto:jordan@jordankrueger.com">jordan@jordankrueger.com</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

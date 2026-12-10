@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDaemon } from '../lib/daemon.mjs';
+
+const d = await getDaemon(Astro.site);
+---
+
+<BaseLayout
+  title="Predictions — Jordan Krueger"
+  description="Jordan Krueger’s bets about the future, and how sure he is of each."
+>
+  <section class="section bg-white">
+    <div class="container legal-prose" style="max-width: 720px;">
+      <h1>Predictions</h1>
+      <p>A few bets about where we’re headed, with how sure I am about each one. I keep them here so I can be held to them. The bigger picture is my <a href="/2076">2076 plan</a>.</p>
+      <ul>
+        {d.predictions.map((item) => <li>{item.prediction} ({item.confidence})</li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
