@@ -32,6 +32,7 @@ Solarpunk (redesign, 2026-10-25). Spec: `docs/superpowers/specs/2026-10-25-solar
 - **Breakpoints:** 900px (tablet), 640px (mobile)
 
 ## Pages
+- **Slash pages:** `/now`, `/predictions`, `/follow`, `/colophon`, `/slashes`; `/now` and `/predictions` read `src/content/daemon.json` (edit there). `public/_redirects` maps both slash forms of `/contact` to `/#contact` and `/sitemap` to `/sitemap-index.xml`. Self-check after build: `node scripts/check-slash-pages.mjs`. New top-level pages use the slashpages.net name when one fits (launch checklist row D25).
 - `/` — Homepage with services, about, blog posts, newsletter, contact
 - `/blog` — Blog listing
 - `/projects` — Projects hub (redesign round 2, 2026-10-25): four columns (Movement work, StarBase 118, Personal tools, Built with AI), each with a drawing, an intro line, three featured entries and a link. Area pages: `/projects/movement`, `/projects/starbase-118`, `/projects/personal` (shared `ProjectsArea.astro`; entries with an image get a full `ProjectCard` panel, the rest a two-column card grid).
