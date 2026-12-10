@@ -137,19 +137,23 @@ ul, ol {
   padding-left: 1.5rem;
 }
 
-.legal-prose h2 {
-  font-size: 1.5rem;
-  margin: var(--spacing-lg) 0 var(--spacing-xs);
-}
-
-.legal-prose ul { margin-bottom: 1rem; }
-
 /* Layout Utilities */
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 var(--spacing-md);
 }
+
+.legal-prose {
+  max-width: 720px;
+}
+
+.legal-prose h2 {
+  font-size: 1.5rem;
+  margin: var(--spacing-lg) 0 var(--spacing-xs);
+}
+
+.legal-prose ul { margin-bottom: 1rem; }
 
 .section {
   padding: var(--spacing-lg) 0;
