@@ -8,14 +8,15 @@ import BlogPostCard from '../components/BlogPostCard.astro';
 import { getCollection } from 'astro:content';
 import { isVisible, scheduledLabel } from '../lib/schedule.mjs';
 
-const posts = (await getCollection('posts', isVisible))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+// Featured posts, picked by traffic (Cloudflare, Nov-Dec 2026). Order = display order.
+const FEATURED = ['better-open-source-not-more-apps', 'open-internet-just-getting-started', 'age-of-saas-is-over'];
+const visible = await getCollection('posts', isVisible);
+const posts = FEATURED.map(id => visible.find(p => p.id === id)).filter(Boolean);
 ---
 
 <BaseLayout
-  title="Jordan Krueger: Hopeful about AI. Serious about a brighter future."
-  description="Jordan Krueger is an optimist with a plan: hopeful about AI, serious about a brighter future. Read his 2076 vision and his tech and AI work for nonprofits."
+  title="Jordan Krueger: Helping progressives put AI to work"
+  description="Jordan Krueger helps progressive organizations use AI and technology well, and makes the case for an AI future that benefits everyone."
 >
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
@@ -35,73 +36,58 @@ const posts = (await getCollection('posts', isVisible))
   <Hero />
   <CircuitDivider />
 
-  <NewsletterSignup />
-
-  <!-- Practices -->
-  <section class="practices-band bg-green">
-  <h2 class="section-heading practices-heading fade-up">Two practices I run</h2>
-  <p class="practices-intro fade-up">I'm an operations nerd and tech translator. I help progressive orgs cut through the noise, simplify their systems, and get back to the work that matters.</p>
+  <!-- What I do -->
+  <section class="practices-band bg-green" id="work">
+  <h2 class="section-heading practices-heading fade-up">What I do</h2>
+  <p class="practices-intro fade-up">I help the progressive movement use AI and technology well.</p>
   <div class="panel-wrap">
     <div class="diptych-grid fade-up">
         <div class="diptych-half">
-          <span class="practice-kicker">My consultancy</span>
+          <span class="practice-kicker">My consultancy, since 2020</span>
           <h3>CampaignHelp</h3>
-          <p>IT and operations support for progressive nonprofits and advocacy groups, so your staff can spend their time on campaigns instead of tech.</p>
+          <p>IT, operations and AI support for progressive nonprofits and advocacy groups, so your team can focus on the mission.</p>
           <ul class="practice-services" role="list">
-            {["Ongoing tech & platform support", "Workflow automation", "Hardware management", "Training & onboarding"].map(item => <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{item}</li>)}
+            {["Ongoing tech & platform support", "Workflow automation", "Putting AI to work", "Hardware management", "Training & onboarding"].map(item => <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{item}</li>)}
           </ul>
-          <a href="https://campaign.help" target="_blank" rel="noopener" class="btn btn-primary practice-cta">See how I help →</a>
+          <a href="https://campaign.help" target="_blank" rel="noopener" class="btn btn-primary practice-cta">See how CampaignHelp works</a>
         </div>
         <div class="diptych-half">
-          <span class="practice-kicker gah">My second practice</span>
-          <h3>Grounded AI</h3>
-          <p>AI talks, workshops, and advisory for operations leaders at mid-sized nonprofits and associations.</p>
+          <span class="practice-kicker gah">Talks and workshops</span>
+          <h3>AI for movement leaders</h3>
+          <p>Keynotes, workshops and advising for organizers and nonprofit leaders on where AI is heading and how to use it with your values intact.</p>
           <ul class="practice-services" role="list">
-            {["Speaking", "Workshops", "Advisory"].map(item => <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{item}</li>)}
+            {["Keynotes", "Workshops", "Advising"].map(item => <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{item}</li>)}
           </ul>
-          <a href="https://groundedai.help" target="_blank" rel="noopener" class="btn btn-outline practice-cta">Visit Grounded AI →</a>
+          <a href="https://calendly.com/campaignhelp/30min" target="_blank" rel="noopener" class="btn btn-outline practice-cta">Book a talk</a>
         </div>
     </div>
+    <figure class="testimonial fade-up">
+      <blockquote>
+        <p>“I've now worked with Jordan at two different organizations and have been eager to introduce him to others. His deep experience in advocacy and campaigns, and how to support the people who do that work, makes him an integral part of any team.”</p>
+      </blockquote>
+      <figcaption>Beth Shipp, executive director, OUTWORDS</figcaption>
+    </figure>
   </div>
   </section>
 
-  <section class="book-band">
-    <div class="container book-grid fade-up">
-      <img src="/images/book-cover.jpg" width="720" height="730" loading="lazy" alt="Cover of Where the Roads Used to Be: Bear and his dog Biscuit sit under a blossoming tree on a hill above Pittsburgh, with a whale-shaped airship overhead." />
-      <div class="book-copy">
-        <h2>I wrote a picture book</h2>
-        <p class="book-lead">What if the highways became wildflower meadows?</p>
-        <p><em>Where the Roads Used to Be</em> follows Bear through a whole life in a hopeful future: robots doing the heavy work, nobody needing money for the basics, and a chosen family that just keeps growing.</p>
-        <p class="book-note">For ages 4 to 8. Every paperback comes with a read-along edition.</p>
-        <div class="book-actions">
-          <a href="https://www.amazon.com/dp/B0HQC2G2CF" target="_blank" rel="noopener" class="btn btn-primary">Buy the paperback, $12.99</a>
-          <a href="https://wheretheroadsusedtobe.com/" target="_blank" rel="noopener" class="btn btn-outline">Visit the book's site</a>
-        </div>
+  <!-- Signature idea -->
+  <section class="stake-band">
+    <div class="container">
+    <div class="stake-card fade-up">
+      <div class="stake-copy">
+        <p class="stake-kicker">My big idea: The Starting Stake</p>
+        <h2>Every child deserves a stake in the wealth AI creates.</h2>
+        <p>I've proposed $50,000 for every American child at birth, and worked out how to pay for it.</p>
       </div>
+      <a href="https://startingstake.org" target="_blank" rel="noopener" class="btn btn-primary stake-cta">Read the proposal</a>
+    </div>
     </div>
   </section>
 
-  <!-- About Preview -->
-  <div class="panel-wrap">
-    <section class="about-panel fade-up">
-      <h2 class="about-heading">About me</h2>
-      <hr class="section-rule about-rule" />
-      <div class="about-body">
-        <p><strong>I'm an optimist with a plan.</strong> America just turned 250, and I've sketched out what I want it to look like at 300. <a href="/2076">Read the plan</a>.</p>
-        <p>By day I run <a href="https://campaign.help">CampaignHelp</a> and <a href="https://groundedai.help">Grounded AI</a>, helping progressive nonprofits with their tech and with using AI well.</p>
-        <p>I'm hopeful about AI: I want it built well and its benefits shared with everyone.</p>
-        <p>I live in Pittsburgh, and I still run StarBase 118, the Star Trek roleplaying community I founded in 1994.</p>
-        <a href="/about" class="read-more">Read my full story →</a>
-      </div>
-    </section>
-  </div>
-
-  <CircuitDivider />
-
-  <!-- Recent Blog Posts -->
+  <!-- Featured posts -->
   <section class="section">
     <div class="container">
-      <h2 class="section-heading fade-up">My recent blog posts</h2>
+      <h2 class="section-heading fade-up">Latest on AI</h2>
       {posts.length > 0 ? (
         <div class="posts-grid">
           {posts.map((post, i) => (
@@ -122,10 +108,16 @@ const posts = (await getCollection('posts', isVisible))
         <p class="placeholder-text">Blog posts coming soon. Stay tuned!</p>
       )}
       <div class="center-link fade-up">
-        <a href="/blog" class="btn btn-outline">Read more</a>
+        <a href="/blog" class="btn btn-outline">All writing</a>
       </div>
     </div>
   </section>
+
+  <NewsletterSignup
+    label="Get"
+    title="Mission Control"
+    desc="Practical AI ideas and a hopeful look at what's next, for people building a more progressive future."
+  />
 
   <div class="fade-up">
     <ContactForm />
@@ -160,69 +152,6 @@ const posts = (await getCollection('posts', isVisible))
 
   .panel-wrap {
     padding: 0 var(--spacing-md);
-  }
-
-  .book-band {
-    background: var(--color-bg-warm);
-    padding: var(--spacing-xl) 0;
-  }
-
-  .book-grid {
-    display: grid;
-    grid-template-columns: 340px minmax(0, 1fr);
-    gap: var(--spacing-xl);
-    align-items: center;
-  }
-
-  .book-grid img {
-    width: 100%;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .book-copy h2 {
-    margin-top: 0;
-  }
-
-  .book-lead {
-    font-size: 1.25rem;
-    font-weight: 500;
-  }
-
-  .book-note {
-    color: var(--color-sun-text);
-    font-size: 0.9rem;
-  }
-
-  .book-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-sm);
-  }
-
-  .book-actions .btn {
-    white-space: normal;
-  }
-
-  @media (max-width: 899px) {
-    .book-grid {
-      grid-template-columns: 1fr;
-      gap: var(--spacing-lg);
-    }
-
-    .book-grid img {
-      max-width: 260px;
-      justify-self: center;
-    }
-  }
-
-  .about-panel {
-    max-width: var(--max-width);
-    margin: var(--spacing-xl) auto;
-    background-color: var(--color-bg-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--spacing-lg);
   }
 
   /* Practices: two cards side by side */
@@ -308,26 +237,46 @@ const posts = (await getCollection('posts', isVisible))
     .diptych-half p { flex: 1 0 auto; }
   }
 
-  /* About Preview */
-  .about-heading {
-    text-align: center;
+  /* Testimonial */
+  .testimonial {
+    max-width: var(--max-width);
+    margin: var(--spacing-md) auto 0;
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md) var(--spacing-lg);
   }
+  .testimonial blockquote { margin: 0 0 var(--spacing-xs); }
+  .testimonial blockquote p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--color-text-logo);
+    margin: 0;
+  }
+  .testimonial figcaption { font-size: 0.95rem; color: var(--color-text-light); }
 
-  .about-rule {
-    margin: 0 auto var(--spacing-md);
+  /* Starting Stake */
+  .stake-band { padding: var(--spacing-xl) 0 0; }
+  .stake-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md) var(--spacing-lg);
+    background: var(--color-bg-warm);
+    border: 1px solid var(--color-sun-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
   }
-
-  .about-body {
-    max-width: 640px;
-    margin: 0 auto;
-    text-align: left;
+  .stake-copy { flex: 999 1 28rem; min-width: 0; }
+  .stake-copy h2 { margin: 0 0 var(--spacing-xs); }
+  .stake-copy p { margin: 0; }
+  .stake-copy .stake-kicker {
+    font-weight: 600;
+    color: var(--color-sun-text);
+    margin-bottom: var(--spacing-xs);
   }
-
-  .read-more {
-    display: inline-block;
-    margin-top: var(--spacing-sm);
-    font-weight: 500;
-  }
+  .stake-cta { flex: 0 0 auto; text-decoration: none; }
 
   /* Posts Grid */
   .posts-grid {
@@ -400,7 +349,7 @@ const posts = (await getCollection('posts', isVisible))
   }
 
   @media (max-width: 640px) {
-    .about-panel {
+    .testimonial, .stake-card {
       padding: var(--spacing-md) var(--spacing-sm);
     }
     .diptych-half {
