@@ -1,23 +1,26 @@
 ---
-// Tip jar: one plain Ko-fi link, no third-party scripts, so the CSP in public/_headers does not change.
+// Tip jar: one plain link to /support, which public/_redirects sends on to Ko-fi (302) so Drift
+// can count clicks from Cloudflare zone analytics. No third-party scripts, so the CSP does not change.
 // Ko-fi accepts Venmo on its side, so there is no separate Venmo button. Set to '' to hide the box.
 // A post's `cta` frontmatter swaps the tip jar for its own buttons (e.g. listen links on the album post).
 import type { CollectionEntry } from 'astro:content';
-import { checkTipUrl } from '../lib/support.mjs';
+import redirects from '../../public/_redirects?raw';
+import { supportTarget } from '../lib/support.mjs';
 
 export type Cta = NonNullable<CollectionEntry<'posts'>['data']['cta']>;
 
-const KOFI_URL = checkTipUrl('https://ko-fi.com/jordankrueger');
+supportTarget(redirects); // fails the build if /support stops pointing at a Ko-fi profile
+const TIP_URL = '/support';
 
 interface Props {
   cta?: Cta;
 }
 const { cta } = Astro.props;
 
-const panel: Cta | null = cta ?? (KOFI_URL ? {
+const panel: Cta | null = cta ?? (TIP_URL ? {
   heading: 'Tip jar',
   text: "Everything I write here is free. If something helped you and you'd like to say thanks, you can send me a tip on Ko-fi (it takes Venmo, too).",
-  links: [{ label: 'Buy me a coffee on Ko-fi', href: KOFI_URL }],
+  links: [{ label: 'Buy me a coffee on Ko-fi', href: TIP_URL }],
 } : null);
 ---
 
@@ -27,7 +30,7 @@ const panel: Cta | null = cta ?? (KOFI_URL ? {
     <p>{panel.text}</p>
     <p class="support-actions">
       {panel.links.map((link, i) => (
-        <a class={i === 0 ? 'btn btn-primary' : 'btn btn-outline'} href={link.href} target="_blank" rel="noopener">
+        <a class={i === 0 ? 'btn btn-primary' : 'btn btn-outline'} href={link.href} target="_blank" rel="noopener noreferrer">
           {link.label}
           <svg class="support-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9 9 3M3 3h6v6" /></svg>
           <span class="sr-only">(opens in a new tab)</span>

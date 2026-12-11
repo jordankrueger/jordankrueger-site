@@ -9,3 +9,13 @@ export function checkTipUrl(url) {
   }
   return url;
 }
+
+// The tip button links to /support; public/_redirects sends that on to Ko-fi (302) so Drift
+// can count clicks. Pull the destination out of _redirects so checkTipUrl guards it at build.
+export function supportTarget(redirects) {
+  const line = redirects.split('\n').find((l) => /^\/support\s/.test(l.trim()));
+  if (!line) throw new Error('SupportLinks: public/_redirects has no /support line');
+  const [, to, status] = line.trim().split(/\s+/);
+  if (status !== '302') throw new Error(`SupportLinks: /support must be a 302, got ${status}`);
+  return checkTipUrl(to);
+}

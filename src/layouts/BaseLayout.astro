@@ -91,6 +91,10 @@ const isDefaultOgImage = ogImage === "/images/share-2026.jpg";
       <slot />
     </main>
     <Footer />
+    <script>
+      import { startErrorReporting } from '../lib/error-reporting.js';
+      startErrorReporting(import.meta.env.PUBLIC_GLITCHTIP_DSN);
+    </script>
     <script is:inline>
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
