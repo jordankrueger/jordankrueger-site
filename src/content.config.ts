@@ -20,6 +20,12 @@ const posts = defineCollection({
     draft: z.boolean().default(false),
     // Set when the post renders its own signup form inline (skips the layout's one).
     hideNewsletter: z.boolean().default(false),
+    // Replaces the end-of-post tip jar with these buttons.
+    cta: z.object({
+      heading: z.string(),
+      text: z.string(),
+      links: z.array(z.object({ label: z.string(), href: z.string().url() })).min(1),
+    }).optional(),
     // Threads where the post is being discussed; shows the DiscussionBar above and below the post.
     discussions: z.object({
       hackerNews: z.number().int().positive().optional(), // HN item id

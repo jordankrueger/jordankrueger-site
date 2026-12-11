@@ -21,6 +21,7 @@ interface Props {
     coverAlt?: string;
     tags: string[];
     hideNewsletter?: boolean;
+    cta?: { heading: string; text: string; links: { label: string; href: string }[] };
     discussions?: { hackerNews?: number; reddit?: string };
   };
   prevPost?: PostRef | null;
@@ -92,7 +93,7 @@ const discussionCounts = discussions ? await fetchDiscussionCounts(discussions) 
 
       {discussions && <DiscussionBar discussions={discussions} counts={discussionCounts!} position="bottom" />}
 
-      <SupportLinks />
+      <SupportLinks cta={frontmatter.cta} />
 
       <footer class="post-footer">
         <a href="/blog" class="back-link">&larr; Back to all posts</a>

@@ -4,9 +4,29 @@
 import { checkTipUrl } from '../lib/support.mjs';
 
 const KOFI_URL = checkTipUrl('https://ko-fi.com/jordankrueger');
+
+// A post's `cta` frontmatter swaps the tip jar for its own buttons (e.g. listen links on the album post).
+interface Props {
+  cta?: { heading: string; text: string; links: { label: string; href: string }[] };
+}
+const { cta } = Astro.props;
 ---
 
-{KOFI_URL && (
+{cta ? (
+  <aside class="support" aria-labelledby="support-heading">
+    <h2 id="support-heading">{cta.heading}</h2>
+    <p>{cta.text}</p>
+    <p class="support-actions">
+      {cta.links.map((link, i) => (
+        <a class={i === 0 ? 'btn btn-primary' : 'btn btn-outline'} href={link.href} target="_blank" rel="noopener">
+          {link.label}
+          <svg class="support-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9 9 3M3 3h6v6" /></svg>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      ))}
+    </p>
+  </aside>
+) : KOFI_URL && (
   <aside class="support" aria-labelledby="support-heading">
     <h2 id="support-heading">Tip jar</h2>
     <p>Everything I write here is free. If something helped you and you'd like to say thanks, you can send me a tip on Ko-fi (it takes Venmo, too).</p>
@@ -37,7 +57,7 @@ const KOFI_URL = checkTipUrl('https://ko-fi.com/jordankrueger');
 
   .support p { margin: 0; }
 
-  .support .support-actions { margin-top: var(--spacing-sm); }
+  .support .support-actions { margin-top: var(--spacing-sm); display: flex; flex-wrap: wrap; gap: var(--spacing-xs); }
 
   .support-actions .btn {
     display: inline-flex;
