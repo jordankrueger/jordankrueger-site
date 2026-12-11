@@ -23,7 +23,8 @@ export function startErrorReporting(dsn) {
   let sdk;
   const send = (error) => {
     sdk ??= import('./error-sdk.js').then((m) => m.initSdk(dsn, scrub));
-    sdk.then((capture) => capture(error)).catch(() => {});
+    // A report that can't be sent must never break the page; leave a trace in the console.
+    sdk.then((capture) => capture(error)).catch((err) => console.warn('Error report not sent:', err));
   };
   // Cross-origin "Script error." events carry no error object and nothing to act on.
   addEventListener('error', (e) => { if (e.error) send(e.error); });

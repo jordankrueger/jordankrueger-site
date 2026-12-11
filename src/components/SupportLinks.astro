@@ -27,7 +27,7 @@ const panel: Cta | null = cta ?? (TIP_URL ? {
     <p>{panel.text}</p>
     <p class="support-actions">
       {panel.links.map((link, i) => (
-        <a class={i === 0 ? 'btn btn-primary' : 'btn btn-outline'} href={link.href} target="_blank" rel="noopener">
+        <a class={i === 0 ? 'btn btn-primary' : 'btn btn-outline'} href={link.href} target="_blank" rel="noopener noreferrer">
           {link.label}
           <svg class="support-ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9 9 3M3 3h6v6" /></svg>
           <span class="sr-only">(opens in a new tab)</span>
