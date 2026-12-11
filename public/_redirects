@@ -10,3 +10,5 @@
 /feeds/      /follow   301
 /subscribe   /follow   301
 /subscribe/  /follow   301
+# Tip jar: counted in Drift from Cloudflare zone analytics, then on to Ko-fi
+/support   https://ko-fi.com/jordankrueger   302
