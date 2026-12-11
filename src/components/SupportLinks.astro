@@ -4,9 +4,12 @@
 // Ko-fi accepts Venmo on its side, so there is no separate Venmo button. Set to '' to hide the box.
 // A post's `cta` frontmatter swaps the tip jar for its own buttons (e.g. listen links on the album post).
 import type { CollectionEntry } from 'astro:content';
+import redirects from '../../public/_redirects?raw';
+import { supportTarget } from '../lib/support.mjs';
 
 export type Cta = NonNullable<CollectionEntry<'posts'>['data']['cta']>;
 
+supportTarget(redirects); // fails the build if /support stops pointing at a Ko-fi profile
 const TIP_URL = '/support';
 
 interface Props {
