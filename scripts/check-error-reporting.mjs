@@ -15,4 +15,11 @@ const [f1, f2] = inline.exception.values[0].stacktrace.frames;
 assert.equal(f1.filename, 'https://jordankrueger.com/blog/x/');
 assert.equal(f1.abs_path, 'https://jordankrueger.com/blog/x/');
 assert.equal(f2.filename, '/_astro/a.js');
+
+const text = scrub({ message: 'see https://x.org/a?token=1 now', extra: { __serialized__: { email: 'a@b.c' } }, breadcrumbs: [{}],
+  exception: { values: [{ value: 'fetch https://api.x.org/v1/u?email=a@b.c#f failed' }] } }, loc);
+assert.equal(text.message, 'see https://x.org/a now');
+assert.equal(text.exception.values[0].value, 'fetch https://api.x.org/v1/u failed');
+assert.equal(text.extra, undefined);
+assert.equal(text.breadcrumbs, undefined);
 console.log('error reporting checks passed');
