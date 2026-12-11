@@ -2,11 +2,19 @@
 // The Sentry SDK (./error-sdk.js) is fetched only when the first error happens, so a page
 // that never breaks downloads nothing extra. Errors only: no tracing, no replay, no breadcrumbs.
 
-// No user data, no IP address, and the page address without its query string,
-// so a report can't carry anything a visitor typed into a link.
+// No user data, no IP address, and page and script addresses without their query string
+// or #fragment, so a report can't carry anything a visitor typed into a link.
+const bare = (url) => (typeof url === 'string' ? url.split(/[?#]/)[0] : url);
+
 export function scrub(event, loc = globalThis.location) {
   delete event.user;
   event.request = { url: loc.origin + loc.pathname };
+  for (const ex of event.exception?.values ?? []) {
+    for (const f of ex.stacktrace?.frames ?? []) {
+      f.filename = bare(f.filename);
+      if (f.abs_path) f.abs_path = bare(f.abs_path);
+    }
+  }
   return event;
 }
 
