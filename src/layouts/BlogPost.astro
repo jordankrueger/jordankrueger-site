@@ -2,7 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import DiscussionBar from '../components/DiscussionBar.astro';
-import SupportLinks from '../components/SupportLinks.astro';
+import SupportLinks, { type Cta } from '../components/SupportLinks.astro';
 import { topicLabel } from '../lib/topics';
 import { fetchDiscussionCounts } from '../lib/discussions.mjs';
 
@@ -21,7 +21,7 @@ interface Props {
     coverAlt?: string;
     tags: string[];
     hideNewsletter?: boolean;
-    cta?: { heading: string; text: string; links: { label: string; href: string }[] };
+    cta?: Cta;
     discussions?: { hackerNews?: number; reddit?: string };
   };
   prevPost?: PostRef | null;
