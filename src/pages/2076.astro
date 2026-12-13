@@ -12,7 +12,7 @@ const series = (await getCollection('posts', (p) => isVisible(p) && p.data.tags.
   .sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
 ---
 
-<BaseLayout title="2076 | Jordan Krueger" description="America just turned 250. What will it look like at 300? Hopeful about AI. Serious about a brighter future.">
+<BaseLayout title="2076 | Jordan Krueger" ogImage="/images/share-2076.jpg" description="America just turned 250. What will it look like at 300? Hopeful about AI. Serious about a brighter future.">
   <section class="section">
     <div class="container y-narrow">
       <p class="y-eyebrow fade-up">2076</p>
