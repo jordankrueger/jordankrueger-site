@@ -1,7 +1,7 @@
 # Book band, header menu and favicon — design
 
 Date: 2026-11-06. Site: jordankrueger.com (Astro 7, Cloudflare Pages). Personal project.
-Companion: http://jordans-mac-mini:3008/personal/design-mockups/jk-book/plan.html (served copy; source beside this file)
+Companion: http://jordans-mac-studio:3008/personal/design-mockups/jk-book/plan.html (served copy; source beside this file)
 
 ## Verdict
 
@@ -9,7 +9,7 @@ Four small changes, built as three independent slices: a homepage band for the p
 
 ## Decisions (Jordan, 2026-11-06)
 
-- D1. Book placement is concept A from the concepts page (http://jordans-mac-mini:3008/personal/design-mockups/jk-book/index.html), placed **below** the "Two practices I run" band and above the About panel.
+- D1. Book placement is concept A from the concepts page (http://jordans-mac-studio:3008/personal/design-mockups/jk-book/index.html), placed **below** the "Two practices I run" band and above the About panel.
 - D2. The book's Projects entry goes in **Movement work** (`areas: ["movement"]`), not featured on the hub.
 - D3. The top bar becomes: Blog, Projects (menu), About, CampaignHelp (external arrow). AI and Tools leave the top bar and live in the Projects menu.
 - D4. On desktop, clicking or tapping "Projects" opens the menu; "All projects" is its first item. Hover also opens it on pointer devices.
