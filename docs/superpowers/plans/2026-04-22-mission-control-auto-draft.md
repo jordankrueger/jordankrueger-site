@@ -4,7 +4,7 @@
 
 **Goal:** Deploy a weekly N8N workflow on CH that auto-drafts a Mission Control campaign in Listmonk when ≥2 new blog posts have published since the last MC send, and creates a Drift review task for Jordan with a Monday due date.
 
-**Architecture:** Single linear N8N workflow on `n8n.campaign.help`. Cursor = most-recent finished MC campaign's `sent_at`. Source = `jordankrueger.com/rss.xml`. Output = Listmonk draft campaign (never auto-sent) + Drift task. No workflow-owned state. Mac-Mini-hosted Drift is reached from the N8N Docker container over Tailscale (`http://jordans-mac-mini:3001`); Task 0 validates reachability before the rest of the plan commits to it.
+**Architecture:** Single linear N8N workflow on `n8n.campaign.help`. Cursor = most-recent finished MC campaign's `sent_at`. Source = `jordankrueger.com/rss.xml`. Output = Listmonk draft campaign (never auto-sent) + Drift task. No workflow-owned state. Mac-Mini-hosted Drift is reached from the N8N Docker container over Tailscale (`http://jordans-mac-studio:3001`); Task 0 validates reachability before the rest of the plan commits to it.
 
 **Tech Stack:** N8N (CH), Astro RSS, Listmonk API, Drift API, Resend (failure alerts), Tailscale (private networking).
 
@@ -44,7 +44,7 @@ Expected: both hosts listed with 100.x addresses.
 
 ```bash
 ssh ch-vps 'docker exec $(docker ps --filter name=n8n --format "{{.Names}}" | head -1) \
-  wget -q -O- --timeout=5 http://jordans-mac-mini:3001/api/tasks 2>&1 | head -c 200'
+  wget -q -O- --timeout=5 http://jordans-mac-studio:3001/api/tasks 2>&1 | head -c 200'
 ```
 
 Expected: JSON response (possibly empty array or auth error, but NOT a timeout/DNS failure). If this works, direct calls from the workflow will work.
@@ -59,7 +59,7 @@ Failure modes and responses:
 - [ ] **Step 4: Capture the working Drift base URL and auth pattern**
 
 Record for use in Task 9:
-- Drift base URL (likely `http://jordans-mac-mini:3001` or `http://100.118.178.64:3001`)
+- Drift base URL (likely `http://jordans-mac-studio:3001` or `http://100.118.178.64:3001`)
 - Auth header (if any)
 - Successful POST shape (ref: `personal/automation-strategy/weekly-content-sprint.py:176-196`)
 

@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-10-25-solarpunk-redesign-design.md` (read it with this plan; its "Design system" section is the source of truth for every color, size and rule).
 
-**Approved mockup:** `/Users/jordankrueger/ClaudeCode/personal/jordankrueger-site-work/looks/index.html`, section `#solar` (served at `http://jordans-mac-mini:3008/personal/jordankrueger-site-work/looks/#solar`). When the plan and the mockup disagree on a visual detail, the mockup wins; when they disagree on a rule (contrast, tokens, no push), the plan wins.
+**Approved mockup:** `/Users/jordankrueger/ClaudeCode/personal/jordankrueger-site-work/looks/index.html`, section `#solar` (served at `http://jordans-mac-studio:3008/personal/jordankrueger-site-work/looks/#solar`). When the plan and the mockup disagree on a visual detail, the mockup wins; when they disagree on a rule (contrast, tokens, no push), the plan wins.
 
 ## Global Constraints
 
