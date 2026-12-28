@@ -154,7 +154,7 @@ def render(c):
                .replace("{{ UnsubscribeURL }}", "#").replace("{{ TrackView }}", ""))
     (d / "preview.html").write_text(preview)
     rel = (d / "preview.html").relative_to(Path.home() / "ClaudeCode")
-    print(f"http://jordans-mac-mini:3008/{rel}")
+    print(f"http://jordans-mac-studio:3008/{rel}")
 
 
 def push(c):
